@@ -2,6 +2,7 @@
   --azul: #0071b7;
   --blanco: #fff;
   --naranja: #ff4f1e;
+  --texto-caja: #24130e;
 }
 html {
   font-size: 62.5%; /** 1REM = 10pX **/
@@ -17,7 +18,7 @@ body {
   background-color: var(--naranja);
   text-align: center;
   color: var(--blanco);
-  padding: 5rem;
+  padding: clamp(1.6rem, 5vw, 5rem);
 }
 .caja-curso h1 {
   margin: 0;
@@ -42,17 +43,20 @@ h2 {
 }
 
 .contenedor {
-  max-width: 120rem;
-  margin: 0 auto;
+  width: min(120rem, calc(100% - 3.2rem));
+  margin-inline: auto;
 }
 .box {
   background-color: var(--naranja);
-  color: var(--blanco);
-  padding: 5rem;
+  color: var(--texto-caja);
+  min-width: 0;
+  padding: clamp(1.2rem, 4vw, 5rem) clamp(0.6rem, 2vw, 2rem);
+  min-height: 5rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 4rem;
+  font-size: clamp(1.4rem, 3vw, 4rem);
+  overflow-wrap: anywhere;
   margin-bottom: 2rem;
 }
 /* 1 */
@@ -63,7 +67,7 @@ h2 {
 .grid-2 {
   display: grid;
   /* grid-template-columns: 30rem 30rem 30rem; */
-  grid-template-columns: repeat(3, 30rem);
+  grid-template-columns: repeat(3, min(30rem, calc(100% / 3)));
 }
 .grid-2 .box:nth-child(2) {
   /* grid-column-start: 1;
@@ -74,7 +78,7 @@ h2 {
 .grid-3 {
   display: grid;
   grid-template-rows: repeat(2, 300px);
-  grid-template-columns: repeat(3, 300px);
+  grid-template-columns: repeat(3, min(300px, calc(100% / 3)));
 }
 
 .grid-3 .box:nth-child(2) {
@@ -86,7 +90,7 @@ h2 {
 .grid-4 {
   display: grid;
   grid-template-rows: repeat(3, 300px);
-  grid-template-columns: repeat(3, 300px);
+  grid-template-columns: repeat(3, min(300px, calc(100% / 3)));
 }
 .grid-4 .box:nth-child(2) {
   grid-column: 2/ 4;
@@ -160,7 +164,7 @@ h2 {
 .grid-10{
   display: grid;
   grid-template:  "header header header" 2.5fr
-                  "nav nav nav" 1fr 
+                  "nav nav nav" 1fr
                   "contenido contenido sidebar" 6fr
                   "footer footer footer" 2.5fr / 1fr 1fr 1fr;
 
@@ -196,8 +200,27 @@ h2 {
 /* 12 */
 .grid-12{
   display: grid;
-  /* grid-template-columns: repeat(auto-fill,200px); */
-  grid-template-columns: repeat(auto-fit,200px);
-  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
-  grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+  /* Cambia auto-fit por auto-fill para conservar los huecos vacíos. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+/* En pantallas estrechas, las áreas mantienen su orden sin forzar columnas. */
+@media (max-width: 48rem) {
+  .grid-9,
+  .grid-10 {
+    grid-template-areas:
+      "header"
+      "nav"
+      "contenido"
+      "sidebar"
+      "footer";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(10rem, auto) auto auto;
+    height: auto;
+    gap: 1.2rem;
+  }
+
+  .grid-11 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: auto;
+  }
 }
